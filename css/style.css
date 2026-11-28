@@ -895,13 +895,18 @@ img {
 .paper-item {
     background: var(--background);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--primary-light);
+    border-left: 3px solid #10b981; /* same green as the poster sessions in the schedule */
     border-radius: 8px;
     padding: 0.9rem 1.1rem;
 }
 
 .paper-item.oral {
     border-left-color: var(--accent);
+}
+
+/* Hand-written entries such as invited talks (no data-paper attribute): purple, as in the schedule */
+.paper-item:not([data-paper]) {
+    border-left-color: var(--primary);
 }
 
 .paper-row {
