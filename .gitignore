@@ -4,5 +4,4 @@ plan.md
 *.tex
 *.aux
 *.log
-*.pdf
 .DS_Store

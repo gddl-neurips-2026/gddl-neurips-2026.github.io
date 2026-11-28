@@ -44,6 +44,47 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Accepted papers: show/hide abstracts
+    const papers = document.getElementById('papers');
+    if (papers) {
+        papers.addEventListener('click', function(e) {
+            const button = e.target.closest('.paper-abstract-toggle');
+            if (!button) return;
+            const abstract = document.getElementById(button.getAttribute('aria-controls'));
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', String(!expanded));
+            abstract.hidden = expanded;
+        });
+
+        // Paper links without a URL are shown as unavailable
+        papers.querySelectorAll('.paper-link').forEach(function(link) {
+            if (!(link.getAttribute('href') || '').trim()) {
+                link.removeAttribute('href');
+                link.setAttribute('aria-disabled', 'true');
+                link.title = 'Not available yet';
+            }
+        });
+
+        // Render LaTeX in titles and abstracts (KaTeX is loaded with defer in <head>)
+        if (window.renderMathInElement) {
+            renderMathInElement(papers, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false },
+                    { left: '\\(', right: '\\)', display: false }
+                ],
+                macros: {
+                    '\\P': '\\mathcal{P}',
+                    '\\eps': '\\varepsilon',
+                    '\\barc': '\\bar{c}',
+                    '\\cA': '\\mathcal{A}',
+                    '\\OrbCost': '\\mathrm{OrbCost}'
+                },
+                throwOnError: false
+            });
+        }
+    }
+
     // Intersection Observer for fade-in animations
     const observerOptions = {
         threshold: 0.1,
